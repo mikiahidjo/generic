@@ -4,10 +4,6 @@ import Entity.Manager;
 
 public class Main1 {
     public static void main(String[] args) {
-//        Employe e1 = new Employe("2451","Israel","Christian", 2015.00);
-//        Employe e2 = new Employe("2451","Israel","Christian" );
-//        Employe e3 = new Employe("2451","Christian");
-
         Employee e = new Employee.Builder().setEmployeNumber("12435")
                                          .setFirstName("Israel")
                                          .setLastName("Chris")
