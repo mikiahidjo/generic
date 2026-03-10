@@ -1,5 +1,6 @@
 package Factory;
 
+import Entity.Address;
 import Entity.Employee;
 
 public class EmployeFactory {
@@ -8,13 +9,14 @@ public class EmployeFactory {
             String employeNumber,
             String firstName,
             String lastName,
-            double salary) {
+            double salary, Address address) {
 
         return new Employee.Builder()
                 .setEmployeNumber(employeNumber)
                 .setFirstName(firstName)
                 .setLastName(lastName)
                 .setSalary(salary)
+                .setAddress(address)
                 .build();
 
     }

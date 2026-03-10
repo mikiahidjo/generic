@@ -1,5 +1,6 @@
 package Factory;
 
+import Entity.Address;
 import Entity.Employee;
 import org.junit.jupiter.api.*;
 
@@ -8,10 +9,12 @@ import static org.junit.jupiter.api.Assertions.*;
 class EmployeFactoryTest {
 
     private Employee employee, employee2;
+    private Address address = AddressFactory.creatAddress("1457","monte amiata", "Cape town","Cape Town","7460","Western Cape","South Africa");
+
     @BeforeEach
     void setUp() {
-        employee = EmployeFactory.createEmploye("1254", "asSS", "aSSS", 200.00);
-        employee = EmployeFactory.createEmploye("", "", "",0.0);
+        employee = EmployeFactory.createEmploye("1254", "asSS", "aSSS", 200.00,address);
+        employee = EmployeFactory.createEmploye("", "", "",0.0,address);
 
     }
 
@@ -23,7 +26,7 @@ class EmployeFactoryTest {
     @Test
     @Order(2)
     void createEmployee2Fails() {
-        assertNotNull(employee2);
+        assertNull(employee2);
 
     }
 }

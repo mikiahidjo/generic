@@ -5,18 +5,18 @@ import Entity.Employee;
 import java.util.ArrayList;
 import java.util.List;
 
-public class EmployeRepository implements IEmployeeRepository{
+public class EmployeeRepository implements IEmployeeRepository{
 
  private static IEmployeeRepository repository = null;
 
  private List<Employee> employeeList;
 
- private EmployeRepository(){
+ private EmployeeRepository(){
      employeeList = new ArrayList<Employee>();
  }
  public static IEmployeeRepository getRepository(){
      if(repository == null){
-         repository = new EmployeRepository();
+         repository = new EmployeeRepository();
      }
      return repository;
  }
@@ -68,14 +68,49 @@ public class EmployeRepository implements IEmployeeRepository{
 
     @Override
     public boolean delete(String id) {
-        Employee employeeTD = read(id);
-        if(employeeTD == null){
+        Employee employeeID = read(id);
+        if(employeeID == null){
             return false;
         }
-        return employeeList.remove(employeeTD);
+        return employeeList.remove(employeeID);
     }
     @Override
     public List<Employee> getAllEmployees() {
         return employeeList;
     }
+
+    @Override
+    public List<Employee> getAllEmployeesByFirstName(String firstName) {
+       List<Employee> result = new ArrayList<>();
+       for (Employee employee : employeeList) {
+           if(employee.getFirstName().equals(firstName)){
+               result.add(employee);
+           }
+       }
+        return result;
+    }
+
+    @Override
+    public List<Employee> getAllEmployeesBySalary(double salary) {
+       List<Employee> result = new ArrayList<>();
+       for (Employee employee : employeeList) {
+           if(employee.getSalary() == salary){
+               result.add(employee);
+           }
+       }
+        return result;
+    }
+
+    @Override
+    public List<Employee> getAllEmployeesNameStartByA() {
+     List<Employee> result = new ArrayList<>();
+     for (Employee employee : employeeList) {
+         if(employee.getFirstName().startsWith("A")){
+             result.add(employee);
+         }
+     }
+        return result;
+    }
+
+
 }

@@ -7,9 +7,6 @@ public class Manager {
     private String email;
     private double Bonus;
 
-    private Manager(){
-
-    }
 
     public Manager(Builder builder){
         this.ManagerID=builder.ManagerID;
@@ -57,6 +54,8 @@ public class Manager {
         private String email;
         private double Bonus;
 
+
+
         public Builder setManagerID(String ManagerID){
             this.ManagerID = ManagerID;
             return this;
@@ -75,6 +74,14 @@ public class Manager {
         }
         public Builder setBonus(double Bonus){
             this.Bonus = Bonus;
+            return this;
+        }
+        public Builder copy(Manager manager){
+            this.ManagerID = manager.getManagerID();
+            this.fisrtName = manager.getFisrtName();
+            this.lastName = manager.getLastName();
+            this.email = manager.getEmail();
+            this.Bonus = manager.getBonus();
             return this;
         }
         public Manager build(){

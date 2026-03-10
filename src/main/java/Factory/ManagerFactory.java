@@ -14,7 +14,7 @@ public class ManagerFactory {
     }
 
 
-    public static Manager createManager(String number, String firstname, String lastname) {
+    public static Manager createManager1(String number, String firstname, String lastname) {
         return new Manager.Builder()
                 .setManagerID(number)
                 .setFisrtName(firstname)

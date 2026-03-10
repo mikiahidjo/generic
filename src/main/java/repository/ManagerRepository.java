@@ -6,46 +6,61 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ManagerRepository implements IManagerRepository{
-    private static IManagerRepository repository=null;
+ private static IManagerRepository repository = null;
+ private List<Manager> managerList;
 
-    private static List<Manager> managers;
-    private ManagerRepository(){
-        managers=new ArrayList<>();
-    }
-    private static IManagerRepository getRepository(){
-        if(repository==null){
-            repository=new ManagerRepository();
-        }
-        return repository;
-    }
+ private ManagerRepository(){
+     managerList = new ArrayList<>();
+ }
 
-
-    @Override
-    public List<Manager> findAllByID() {
-        return managers;
-    }
+ public static IManagerRepository getRepository(){
+     if(repository ==null){
+         repository = new ManagerRepository();
+     }
+     return repository;
+ }
 
     @Override
     public Manager create(Manager manager) {
-        boolean success=managers.add(manager);
-        if(success){
-            return manager;
-        }
-        return null;
+     boolean success = managerList.add(manager);
+    if(success){
+        return manager;
+    }
+    return null;
     }
 
     @Override
-    public Manager read(String s) {
+    public Manager read(String id) {
+        for (Manager manager : managerList) {
+            if(manager.getManagerID().equals(id)){
+                return manager;
+            }
+        }
         return null;
     }
 
     @Override
     public Manager update(Manager manager) {
-        return null;
+        String id = manager.getManagerID();
+        Manager oldManager = read(id);
+        if(oldManager == null){
+            return null;
+        }
+        managerList.remove(oldManager);
+        managerList.add(manager);
+        return manager;
     }
 
     @Override
     public boolean delete(String s) {
-        return false;
+        Manager managerId = read(s);
+        if(managerId == null)
+            return false;
+        return managerList.remove(managerId);
+    }
+
+    @Override
+    public List<Manager> findAllManager() {
+        return managerList;
     }
 }

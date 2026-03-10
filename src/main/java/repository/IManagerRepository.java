@@ -6,6 +6,5 @@ import java.util.List;
 
 public interface IManagerRepository extends IRepository<Manager,String>{
 
-
-    List<Manager> findAllByID();
+    List<Manager> findAllManager();
 }

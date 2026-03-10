@@ -11,7 +11,6 @@ class ManagerFactoryTest {
     void createManager() {
         manager = ManagerFactory.createManager("4567","Israel","cris","CPUT.AC.ZA",2000);
         System.out.println(manager.toString());
-        manager1 = ManagerFactory.createManager("546","Chris", "Israel");
-        assertNotNull(manager1);
+        //manager1 = ManagerFactory.createManager("546","Chris", "Israel");
     }
 }

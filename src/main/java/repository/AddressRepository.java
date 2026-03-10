@@ -1,27 +1,39 @@
 package repository;
 
 import Entity.Address;
-import Entity.Employee;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class AddressRepository implements IAddressRepository{
 
-    private IAddressRepository repository = null;
+    private static IAddressRepository repository = null;
     private List<Address> addresseLists;
 
     private AddressRepository(){
-        addresseLists = new ArrayList<Address>();
+        addresseLists = new ArrayList();
     }
 
-    private IAddressRepository getAddressRepository(){
+    public static IAddressRepository getRepository(){
         if(repository == null){
             repository = new AddressRepository();
         }
         return repository;
     }
+/*
+*  private static IManagerRepository repository = null;
+ private List<Manager> managerList;
 
+ private ManagerRepository(){
+     managerList = new ArrayList<>();
+ }
+
+ public static IManagerRepository getRepository(){
+     if(repository ==null){
+         repository = new ManagerRepository();
+     }
+     return repository;
+ }*/
 
     @Override
     public Address create(Address address) {
@@ -63,8 +75,20 @@ public class AddressRepository implements IAddressRepository{
        return addresseLists.remove(address);
     }
 
+
     @Override
-    public List<Address> getAllAddress() {
+    public List<Address> getAllAddresses() {
         return addresseLists;
+    }
+
+    @Override
+    public List<Address> getAllAddressByProvinces(String province) {
+        List<Address> addresses = new ArrayList<>();
+        for (Address address : addresseLists){
+            if(address.getProvince().equalsIgnoreCase(province)){
+                addresses.add(address);
+            }
+        }
+        return addresses;
     }
 }

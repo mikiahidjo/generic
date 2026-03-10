@@ -5,6 +5,7 @@ public class Employee {
     private String firstName;
     private String lastName;
     private double salary;
+    private Address address;
 
    private Employee(){
 
@@ -16,6 +17,7 @@ public class Employee {
        this.firstName=builder.firstName;
        this.lastName=builder.lastName;
        this.salary=builder.salary;
+       this.address = address;
     }
 
     public String getEmployeNumber() {
@@ -33,14 +35,18 @@ public class Employee {
     public double getSalary() {
         return salary;
     }
+    public Address getAddress() {
+       return address;
+    }
 
     @Override
     public String toString() {
-        return "Employe{" +
+        return "Employee{" +
                 "employeNumber='" + employeNumber + '\'' +
                 ", firstName='" + firstName + '\'' +
                 ", lastName='" + lastName + '\'' +
                 ", salary=" + salary +
+                ", address=" + address +
                 '}';
     }
 
@@ -49,6 +55,7 @@ public class Employee {
         private String firstName;
         private String lastName;
         private double salary;
+        private Address address;
 
         public Builder setEmployeNumber(String employeNumber){
             this.employeNumber = employeNumber;
@@ -66,11 +73,16 @@ public class Employee {
             this.salary = salary;
             return this;
         }
+        public Builder setAddress(Address address){
+            this.address = address;
+            return this;
+        }
         public Builder copy(Employee employe){
             this.employeNumber = employe.employeNumber;
             this.firstName = employe.firstName;
             this.lastName = employe.lastName;
             this.salary = employe.salary;
+            this.address = employe.address;
             return this;
         }
         public Employee build(){
